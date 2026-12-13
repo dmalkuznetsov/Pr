@@ -1,0 +1,6 @@
+-r requirements.txt
+scipy==1.17.0
+scikit-learn==1.8.0
+pandas==2.2.3
+navec==0.10.0
+gensim==4.4.0

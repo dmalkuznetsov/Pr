@@ -1,0 +1,21 @@
+{
+  "model_version": "lr-f9a75a52043a",
+  "evaluation_sha256": "a25b65bb7250f23a6eac94037b6e6bbd3f20eabfa9b88545f56fb01b00b4c9a5",
+  "dataset_version": "sberquad-dd359091e99d",
+  "selected": "bow_typo",
+  "seed": 42,
+  "split_sizes": {
+    "train": 1429,
+    "test": 286,
+    "validation": 285
+  },
+  "sha256": {
+    "bow": "c4b16af67a282e33bfd2dd69a602681b6bacf0078ef34c0fa08fa80e499703f3",
+    "tfidf": "cc50021cb17b89b623f2a06828a50a7ec1d69f1b5d189f16a841bf068b86f798",
+    "word2vec": "968863131a6ae2416cc24c3f9234770aaea0ece8e6f2381a4ce84c5d91654f9e",
+    "navec": "180d0199e635b0e5b342e61a4c417921244276366bdc88f2bee7b3c31ccc6572",
+    "bow_typo": "fef1b0212b3bc70c848e766694f66579faf3f28d68ce60b3cf625a84493e591c",
+    "bow_rephrase": "83adbc44649ad4fe50448593d57a2a05660c705ba82aaa3de1138d5d0d244440",
+    "bow_both": "eec8f17414c1b575956f5ad4a1c1b49691ac2d1fd92ec175403115016e5599e0"
+  }
+}
