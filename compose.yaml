@@ -1,0 +1,39 @@
+name: sberquad
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sberquad
+      POSTGRES_DB: sberquad
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python scripts/setup_env.py}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sberquad -d sberquad"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://sberquad:${POSTGRES_PASSWORD:?Generate .env}@db:5432/sberquad
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Generate .env}
+      JWT_SECRET: ${JWT_SECRET:?Generate .env}
+      TOKEN_TTL_MINUTES: ${TOKEN_TTL_MINUTES:-30}
+      RUB_PER_HOUR: ${RUB_PER_HOUR:-36}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      start_period: 15s
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+volumes:
+  pgdata:
